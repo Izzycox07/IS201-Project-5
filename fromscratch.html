@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Top 5 Fleetwood Mac Albums</title>
+    <link rel="stylesheet" href="css/fromscratch.css">
+    <script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+</head>
+<body>
+    <main>
+        <div class="page-header">
+            <h1>My Top 5 Fleetwood Mac Albums</h1>
+            <p class="intro">A few favorite albums and songs from Fleetwood Mac.</p>
+            <a class="dashboard-link" href="#tableau-dashboard">Jump to the Tableau dashboard</a>
+        </div>
+        <div class="album-section">
+          <ol class="albums">
+            <li>Rumours
+                <ul class="songs">
+                    <li>You Make Loving Fun</li>
+                    <li>I Don't Want to Know</li>
+                    <li>Silver Springs</li>
+                </ul>
+                <img class="album-cover" src="assets/img/Rumors.webp" alt="Fleetwood Mac's Rumours album cover">
+            </li>
+            <li>Tusk
+                <ul class="songs">
+                    <li>Sara</li>
+                    <li>Brown Eyes</li>
+                    <li>Beautiful Child</li>
+                </ul>
+                <img class="album-cover" src="assets/img/Tusk.webp" alt="Fleetwood Mac's Tusk album cover">
+            </li>
+            <li>Tango in the Night
+                <ul class="songs">
+                    <li>Seven Wonders</li>
+                    <li>Little Lies</li>
+                    <li>Caroline</li>
+                </ul>
+                <img class="album-cover" src="assets/img/tangointhenight.jpg" alt="Fleetwood Mac's Tango in the Night album cover">
+            </li>
+            <li>Mystery to Me
+                <ul class="songs">
+                    <li>Emerald Eyes</li>
+                    <li>Hypnotized</li>
+                    <li>For Your Love</li>
+                </ul>
+                <img class="album-cover" src="assets/img/Mystery_to_Me_cover.jpg" alt="Fleetwood Mac's Mystery to Me album cover">
+            </li>
+            <li>Then Play On
+                <ul class="songs">
+                    <li>Closing My Eyes</li>
+                    <li>Oh Well</li>
+                    <li>One Sunny Day</li>
+                </ul>
+                <img class="album-cover" src="assets/img/Then_Play_On.jpg" alt="Fleetwood Mac's Then Play On album cover">
+            </li>
+          </ol>
+        </div>
+        <div class="media-section">
+            <iframe
+                class="video"
+                src="https://www.youtube.com/embed/eDwi-8n054s"
+                title="Fleetwood Mac - Silver Springs (Live) (Official Video) [HD]"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+            <div class="page-links">
+                <a href="index.html">My Resume</a>
+                <a href="webapp.html">Play Tic-Tac-Toe</a>
+            </div>
+        </div>
+        <div class="tableau-section">
+            <h2 class="dashboard-heading">Interactive Fleetwood Mac Dashboard</h2>
+            <div class="tableauPlaceholder" id="tableau-dashboard">
+                <tableau-viz
+                    class="tableauViz"
+                    src="https://public.tableau.com/views/FleetwoodMacTheMembersandtheAlbums/FWM?:showVizHome=no"
+                    toolbar="bottom"
+                    hide-tabs>
+                </tableau-viz>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
