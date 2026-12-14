@@ -25,11 +25,28 @@
       padding: 36px 20px;
       display: grid;
       place-items: center;
-      background: radial-gradient(ellipse at 50% 0%, #fffefa 0, var(--paper) 62%);
+      background: #bfe8f7;
       color: var(--ink);
       font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
+    body::before {
+      position: fixed;
+      inset: -200px 0 0;
+      z-index: 0;
+      background-image:
+        radial-gradient(4px 4px at 30px 40px, rgba(255,255,255,.9) 98%, transparent),
+        radial-gradient(3px 3px at 100px 120px, rgba(255,255,255,.75) 98%, transparent);
+      background-size: 180px 180px, 240px 240px;
+      content: "";
+      pointer-events: none;
+      animation: snowfall 12s linear infinite;
+    }
+    @keyframes snowfall {
+      to { background-position: 0 380px, 60px 300px; }
+    }
     .game {
+      position: relative;
+      z-index: 1;
       width: min(100%, 540px);
       padding: clamp(25px, 6vw, 46px);
       border: 1px solid rgba(49, 91, 69, .1);
@@ -52,6 +69,7 @@
     .score-card { padding: 13px 16px; border: 1px solid var(--line); border-radius: 15px; background: #fff; text-align: left; }
     .score-label { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); font-size: .78rem; font-weight: 650; }
     .mark { color: var(--green); font-size: 1.05rem; font-weight: 800; }
+    .score-card:last-child .mark { color: #b8323c; }
     .score { display: block; margin-top: 3px; font-size: 1.65rem; font-weight: 750; line-height: 1.1; }
     .status { min-height: 28px; margin: 0 0 16px; color: var(--green-dark); font-size: 1rem; font-weight: 700; }
     .board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: min(100%, 390px); margin: 0 auto; }
@@ -73,7 +91,7 @@
     .cell:not(:disabled):hover { transform: translateY(-2px); border-color: #9eaf9e; background: #f8faf5; box-shadow: 0 7px 18px rgba(37, 50, 39, .08); }
     .cell:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
     .cell:disabled { cursor: default; }
-    .cell.computer { color: #a97532; }
+    .cell.computer { color: #b8323c; }
     .cell.winning { border-color: var(--gold); background: #fff6df; }
     .actions { display: flex; justify-content: center; gap: 10px; margin-top: 23px; }
     .action {
@@ -95,7 +113,10 @@
     .hint { margin: 18px 0 0; color: #858d83; font-size: .78rem; }
     .back-link { display: inline-block; margin-top: 18px; color: var(--green); font-size: .85rem; font-weight: 650; text-decoration: none; }
     .back-link:hover { text-decoration: underline; }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      body::before { animation: none; }
+    }
   </style>
 </head>
 <body>
